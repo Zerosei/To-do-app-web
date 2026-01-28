@@ -1,0 +1,15 @@
+<header class="w-full h-[8vh] bg-blue-600 grid grid-cols-12 justify-items-center items-center">
+    <a routerLink="/" class="hover:bg-blue-500 rounded-md w-[5vw] text-center text-white"> <strong>Inicio</strong></a>
+    <a routerLink="/tasks" class="hover:bg-blue-500 rounded-md w-[5vw] text-center text-white"> <strong>Tareas</strong></a>
+
+    @if (auth.isAdmin()){
+        <a routerLink="/admin" class="hover:bg-blue-500 rounded-md w-[10vw] text-center text-white"> <strong>Panel de administración</strong></a>
+    }
+
+    @if (auth.isLoggedIn()){
+        <p class="text-center text-white col-start-9"> {{auth.user()?.email}} </p>
+        <a (click)="logout($event)" class="hover:bg-blue-500 rounded-md w-[10vw] text-center text-white col-start-11"> <strong>Cerrar sesión</strong></a>
+    }   @else {
+        <a routerLink="/login" class="hover:bg-blue-500 rounded-md w-[10vw] text-center text-white col-start-11"> <strong>Iniciar sesión</strong></a>
+    }
+</header>

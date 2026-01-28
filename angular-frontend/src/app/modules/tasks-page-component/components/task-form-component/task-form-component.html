@@ -1,0 +1,38 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <label class="block text-sm font-medium">Título</label>
+  <input
+    type="text"
+    formControlName="titulo"
+    class="mt-1 w-full rounded border px-3 py-2 focus:ring"
+  />
+
+  <p *ngIf="form.get('titulo')?.hasError('required') && form.get('titulo')?.touched">El titulo es obligatorio</p>
+
+  <label class="mt-4 block text-sm font-medium">Descripción</label>
+  <textarea
+    formControlName="descripcion"
+    rows="3"
+    class="mt-1 w-full rounded border px-3 py-2 focus:ring"
+  ></textarea>
+
+  <p *ngIf="form.get('descripcion')?.hasError('minlength') && form.get('descripcion')?.touched">Mínimo 3 caracteres.</p>
+
+  <label class="mt-4 block text-sm font-medium">Estado</label>
+  <select
+    formControlName="estado"
+    class="mt-1 w-full rounded border px-3 py-2 focus:ring"
+  >
+    <option value="pendiente">Pendiente</option>
+    <option value="en progreso">En progreso</option>
+    <option value="completada">Completada</option>
+  </select>
+
+  <label class="mt-4 block text-sm font-medium">Fecha límite</label>
+  <input
+    type="date"
+    formControlName="fechaLimite"
+    class="mt-1 w-full rounded border px-3 py-2 focus:ring"
+  />
+
+  <button type="submit" [disabled]="form.invalid">Guardar</button>
+</form>

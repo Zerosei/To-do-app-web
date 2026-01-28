@@ -1,0 +1,123 @@
+<!-- angular-frontend/src/app/modules/admin/dashboard-component/dashboard-component.html -->
+<main class="mx-auto max-w-7xl px-4 py-10">
+  <h1 class="mb-6 text-2xl font-semibold text-slate-900">
+    Panel de administración
+  </h1>
+
+  <!-- Card: Crear usuario -->
+  <section class="rounded-lg border bg-white p-6 shadow-sm">
+    <form
+      (ngSubmit)="create()"
+      [formGroup]="form"
+      class="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end"
+    >
+      <div class="md:col-span-4">
+        <label class="block text-sm font-medium text-slate-700">Email</label>
+        <input
+          placeholder="email@empresa.com"
+          formControlName="email"
+          class="mt-1 w-full rounded border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+      <div class="md:col-span-3">
+        <label class="block text-sm font-medium text-slate-700"
+          >Contraseña</label
+        >
+        <input
+          placeholder="••••••••"
+          type="password"
+          formControlName="password"
+          class="mt-1 w-full rounded border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+      <div class="md:col-span-3">
+        <label class="block text-sm font-medium text-slate-700">Nombre</label>
+        <input
+          placeholder="Nombre"
+          formControlName="nombre"
+          class="mt-1 w-full rounded border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+      <div class="md:col-span-2">
+        <label class="block text-sm font-medium text-slate-700">Roles</label>
+        <select
+          formControlName="roles"
+          multiple
+          class="mt-1 w-full rounded border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        >
+          <option value="ROLE_USER">ROLE_USER</option>
+          <option value="ROLE_ADMIN">ROLE_ADMIN</option>
+        </select>
+      </div>
+      <div class="md:col-span-12 flex justify-end">
+        <button
+          type="submit"
+          [disabled]="form.invalid"
+          class="inline-flex h-10 items-center rounded-md bg-blue-600 px-5 text-sm font-medium text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          Crear usuario
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Search -->
+  <div class="mt-6">
+    <input
+      placeholder="Buscar..."
+      [(ngModel)]="q"
+      (ngModelChange)="load()"
+      class="w-full rounded-md border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 md:w-80"
+    />
+  </div>
+
+  <!-- Tabla usuarios -->
+  <div class="mt-4 overflow-hidden rounded-lg border bg-white shadow-sm">
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-slate-200">
+        <thead class="bg-slate-50">
+          <tr>
+            <th
+              class="px-4 py-2 text-left text-sm font-semibold text-slate-700"
+            >
+              ID
+            </th>
+            <th
+              class="px-4 py-2 text-left text-sm font-semibold text-slate-700"
+            >
+              Email
+            </th>
+            <th
+              class="px-4 py-2 text-left text-sm font-semibold text-slate-700"
+            >
+              Roles
+            </th>
+            <th
+              class="px-4 py-2 text-left text-sm font-semibold text-slate-700"
+            >
+              Acciones
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200 bg-white">
+          <tr *ngFor="let u of users" class="hover:bg-slate-50">
+            <td class="px-4 py-2 text-sm text-slate-700">{{ u.id }}</td>
+            <td class="px-4 py-2 text-sm text-slate-700">{{ u.email }}</td>
+            <td class="px-4 py-2 text-sm text-slate-700">
+              {{ u.roles.join(', ') }}
+            </td>
+            <td class="px-4 py-2 text-sm">
+              <button
+                type="button"
+                (click)="resetPassword(u.id)"
+                class="rounded border px-3 py-1.5 text-sm text-slate-700 transition hover:bg-slate-50"
+              >
+                Reset password
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
